@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "author": "Shweta Tiwari",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-mega", "id": "mega", "top": 115.8, "left": -90, "attrs": {} },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": -44.86,
+      "left": 38.63,
+      "attrs": { "i2cAddress": "0x3c" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -45.6,
+      "left": 270.6,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -88.4, "left": 380, "attrs": {} }
+  ],
+  "connections": [
+    [ "oled1:VCC", "mega:5V", "red", [ "v-19.2", "h-239.85", "v374.4", "h9.6" ] ],
+    [ "oled1:GND", "mega:GND.1", "yellow", [ "v-48", "h0" ] ],
+    [ "oled1:SDA", "mega:20", "green", [ "v-57.6", "h0.07" ] ],
+    [ "oled1:SCL", "mega:21", "green", [ "v-9.6", "h153.9" ] ],
+    [ "mega:30", "bz1:2", "cyan", [ "v1", "h45.8" ] ],
+    [ "bz1:1", "mega:GND.1", "yellow", [ "v48", "h-268.8", "v9.6" ] ],
+    [ "mega:14", "keypad1:R1", "green", [ "v-57.6", "h155.5", "v182.4", "h0", "v28.8", "h144" ] ],
+    [ "mega:15", "keypad1:R2", "magenta", [ "v-19.2", "h174.8", "v201.6", "h124.8", "v-9.6" ] ],
+    [ "mega:16", "keypad1:R3", "orange", [ "v-28.8", "h155.7", "v201.6", "h144", "v-9.6" ] ],
+    [ "keypad1:R4", "mega:17", "yellow", [ "v76.8", "h-182.6", "v-288", "h-9.6" ] ],
+    [ "mega:22", "keypad1:C1", "red", [ "v1.1", "h74.6", "v124.8", "h172.8", "v9.6" ] ],
+    [ "mega:23", "keypad1:C2", "cyan", [ "v-8.5", "h93.4", "v163.2", "h9.6" ] ],
+    [ "mega:24", "keypad1:C3", "violet", [ "v20.15", "h45.8", "v153.6", "h220.8", "v-9.6" ] ],
+    [ "mega:25", "keypad1:C4", "limegreen", [ "v192.95", "h275.8", "v-9.6" ] ]
+  ],
+  "dependencies": {}
+}
